@@ -1,4 +1,5 @@
 import {releaseComposeCommand} from '../download/composeCommands';
+import {RELEASE} from '../download/release';
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
@@ -19,7 +20,6 @@ export type UseCase = {
   related: Array<{label: string; to: string; text: string}>;
 };
 
-const RELEASE = '0.98.0';
 
 
 export default function UseCasePage({useCase: u}: {useCase: UseCase}) {
@@ -62,7 +62,7 @@ export default function UseCasePage({useCase: u}: {useCase: UseCase}) {
       <Container>
         <div className={styles.twoCol}>
           <div><Headline level={2}>Try it on your machine.</Headline><Lead>One command starts StreamPipes with Docker. The quickstart takes you from there to a first dashboard.</Lead><div className={styles.actions}><Button to="/docs/quick-start-guide/">Open the quickstart</Button><Button to="/download/" variant="secondary">All downloads</Button></div></div>
-          <CodePanel title="docker compose" language="bash" code={releaseComposeCommand(RELEASE)} wrap meta={`release ${RELEASE}`} />
+          <CodePanel title="docker compose" language="bash" code={releaseComposeCommand(RELEASE.version)} wrap meta={`release ${RELEASE.version}`} />
         </div>
       </Container>
     </Section>

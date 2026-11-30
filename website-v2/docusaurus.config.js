@@ -57,8 +57,8 @@ module.exports = {
           "sidebarPath": "./sidebars.json",
           lastVersion: 'current',
           versions: {
-            current: { label: 'Next (unreleased)' },
-            '0.98.0': { label: '0.98.0 (latest release)' },
+            current: { label: '0.99.0 (latest release)' },
+            '0.98.0': { label: '0.98.0' },
             '0.97.0': { noIndex: true },
             '0.95.1': { noIndex: true }
           }
@@ -99,7 +99,7 @@ module.exports = {
             applicationCategory: 'DeveloperApplication',
             applicationSubCategory: 'Industrial IoT data platform',
             operatingSystem: 'Linux, macOS, Windows (Docker)',
-            softwareVersion: '0.98.0',
+            softwareVersion: '0.99.0',
             license: 'https://www.apache.org/licenses/LICENSE-2.0',
             isAccessibleForFree: true,
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

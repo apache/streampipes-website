@@ -1,4 +1,5 @@
 import {releaseComposeCommand} from '../download/composeCommands';
+import {RELEASE} from '../download/release';
 import React, {useEffect, useState} from 'react';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import sidebars from '../../../sidebars.json';
@@ -6,7 +7,6 @@ import {Accent, Actions, Bento, Button, Card, CodePanel, Container, DeploymentDi
 import {useCases} from '../usecases/data';
 import styles from './Homepage.module.css';
 
-const RELEASE = {version: '0.98.0', date: 'December 2025'};
 const docs = (page: string) => `/docs/${page}/`;
 const quickstart = docs('quick-start-guide');
 const pythonDocs = 'https://streampipes.apache.org/docs/docs/python/dev/';
@@ -272,7 +272,7 @@ function GetStarted() {
         <div>
           <Eyebrow>Get started</Eyebrow>
           <Headline level={2}>Up and running<br />in a few minutes.</Headline>
-          <Lead>The command on the right downloads the Compose files for release {RELEASE.version} and starts StreamPipes with Docker. From there, the quickstart takes you from a first data source to a dashboard.</Lead>
+          <Lead>The command on the right downloads the installer for release {RELEASE.version} and starts StreamPipes with Docker Compose. From there, the quickstart takes you from a first data source to a dashboard.</Lead>
           <Actions className={styles.ctaActions}><Button to={quickstart} size="large">Open the quickstart</Button><Button to="/download/" variant="secondary" size="large">All downloads</Button></Actions>
         </div>
         <CodePanel title="docker compose" language="bash" code={releaseComposeCommand(RELEASE.version)} wrap meta={`release ${RELEASE.version}`} />

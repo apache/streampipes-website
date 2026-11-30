@@ -18,7 +18,7 @@ This page is the entry point to the documentation.
 It helps you understand what StreamPipes does, what the documentation covers, and where to start depending on your goal.
 
 :::note Which version is this?
-You are reading the documentation for the upcoming release ("Next"), which you can try with the nightly build. If you installed the latest release, switch to the matching version with the version dropdown in the sidebar, or go directly to the [0.98.0 documentation](/docs/0.98.0/user-guide-introduction/).
+You are reading the documentation for StreamPipes 0.99.0, the latest release. If you still run an older installation, switch to the matching version with the version dropdown in the sidebar, or go directly to the [0.98.0 documentation](/docs/0.98.0/user-guide-introduction/).
 :::
 
 ## The most important facts
