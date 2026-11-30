@@ -68,11 +68,12 @@ const REMOVED_PIPELINE_ELEMENTS = [
   'org.apache.streampipes.sinks.internal.jvm.datalake',
   'org.apache.streampipes.sinks.internal.jvm.notification',
 ];
+// Last docs version that still contains the removed pipeline elements.
 const LAST_RELEASE = '0.98.0';
 
-// Obsolete version prefixes (/docs/0.95.0/..., /docs/next/...) are stripped
-// server-side with a 301 in nginx_config/default.conf before these client
-// redirects apply, so only unversioned paths are listed here.
+// Obsolete version prefixes (/docs/0.95.0/...) and the prefix of the latest
+// release (/docs/0.99.0/...) are stripped server-side with a 301 in .htaccess
+// before these client redirects apply, so only unversioned paths are listed here.
 
 const redirects = [];
 

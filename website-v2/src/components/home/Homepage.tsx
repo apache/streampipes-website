@@ -1,21 +1,20 @@
+import {releaseComposeCommand} from '../download/composeCommands';
+import {ANNOUNCEMENT, RELEASE} from '../download/release';
 import React, {useEffect, useState} from 'react';
+import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import sidebars from '../../../sidebars.json';
 import {Accent, Actions, Bento, Button, Card, CodePanel, Container, DeploymentDiagram, Eyebrow, FeatureList, FlowDiagram, Headline, Lead, LogoWall, ScreenshotFrame, Section, SectionHead, Stat, Stats, Steps, TabPanel, Tabs} from '../ui';
 import {useCases} from '../usecases/data';
 import styles from './Homepage.module.css';
 
-const RELEASE = {version: '0.98.0', date: 'December 2025'};
 const docs = (page: string) => `/docs/${page}/`;
 const quickstart = docs('quick-start-guide');
 const pythonDocs = 'https://streampipes.apache.org/docs/docs/python/dev/';
 const githubRepo = 'https://github.com/apache/streampipes';
 const pe = (id: string) => `/img/pipeline-elements/org.apache.streampipes.${id}/icon.png`;
 
-const installCommand = `mkdir -p streampipes-${RELEASE.version} && cd streampipes-${RELEASE.version} \\
-  && curl -fsSLO https://raw.githubusercontent.com/apache/streampipes/${RELEASE.version}/installer/compose/docker-compose.yml \\
-  && curl -fsSLO https://raw.githubusercontent.com/apache/streampipes/${RELEASE.version}/installer/compose/.env \\
-  && docker compose up -d`;
+
 
 /** Count adapters, processors and sinks from the docs sidebar so the numbers track releases. */
 function countExtensions() {
@@ -111,6 +110,15 @@ function ModuleShowcase() {
     </TabPanel>
     <div className={styles.preload} aria-hidden="true">{modules.slice(1).map(m => <img key={m.src} src={m.src} alt="" loading="lazy" decoding="async" />)}</div>
   </div>;
+}
+
+function Announcement() {
+  if (!ANNOUNCEMENT) return null;
+  return <Link className={styles.announcement} to={ANNOUNCEMENT.to}>
+    <span className={styles.announcementLabel}>{ANNOUNCEMENT.label}</span>
+    <span>{ANNOUNCEMENT.text}</span>
+    <span className={styles.announcementLink}>{ANNOUNCEMENT.link} <span aria-hidden="true">→</span></span>
+  </Link>;
 }
 
 function Hero({stars}: {stars: number | null}) {
@@ -274,10 +282,10 @@ function GetStarted() {
         <div>
           <Eyebrow>Get started</Eyebrow>
           <Headline level={2}>Up and running<br />in a few minutes.</Headline>
-          <Lead>The command on the right downloads the Compose files for release {RELEASE.version} and starts StreamPipes with Docker. From there, the quickstart takes you from a first data source to a dashboard.</Lead>
+          <Lead>The command on the right downloads the installer for release {RELEASE.version} and starts StreamPipes with Docker Compose. From there, the quickstart takes you from a first data source to a dashboard.</Lead>
           <Actions className={styles.ctaActions}><Button to={quickstart} size="large">Open the quickstart</Button><Button to="/download/" variant="secondary" size="large">All downloads</Button></Actions>
         </div>
-        <CodePanel title="docker compose" language="bash" code={installCommand} wrap meta={`release ${RELEASE.version}`} />
+        <CodePanel title="docker compose" language="bash" code={releaseComposeCommand(RELEASE.version)} wrap meta={`release ${RELEASE.version}`} />
       </div>
       <div className={styles.community}>
         <FeatureList items={[
@@ -297,6 +305,7 @@ export default function Homepage() {
   const stars = useGithubStars();
   return <div className={`${styles.home} sp-home`}>
     <main>
+      <Announcement />
       <Hero stars={stars} />
       <Connectors />
       <Platform stars={stars} />

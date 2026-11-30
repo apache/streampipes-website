@@ -8,8 +8,10 @@ type Props = {version: string; releaseDate: string; showMoreInfo?: boolean};
 /** Source release download plus the steps to a running instance. Used on the download page. */
 export default function DownloadSection({version, releaseDate, showMoreInfo = false}: Props) {
   const archive = `apache-streampipes-${version}-source-release.zip`;
-  const mirror = `https://www.apache.org/dyn/closer.lua?action=download&filename=streampipes/${version}/${archive}`;
-  const dist = `https://downloads.apache.org/streampipes/${version}/${archive}`;
+  // Releases are published under streampipes/dist/release/streampipes/<version>/ on the Apache download servers.
+  const folder = `streampipes/dist/release/streampipes/${version}`;
+  const mirror = `https://www.apache.org/dyn/closer.lua?action=download&filename=${folder}/${archive}`;
+  const dist = `https://downloads.apache.org/${folder}/${archive}`;
   return <section className={styles.section}>
     <div className={styles.release}>
       <div className={styles.releaseHead}>
@@ -23,8 +25,8 @@ export default function DownloadSection({version, releaseDate, showMoreInfo = fa
       </dl>
     </div>
     <NumberedList items={[
-      {title: 'Start the installer', children: <><p>Extract the archive, open <code>installer/compose/</code> and run <code>docker compose up -d</code>. The legacy <code>docker-compose</code> binary works as well.</p><p>For Kubernetes, distributed OT/IT setups or another broker, continue with the <Link to="/docs/configure-operate-deployment/">deployment documentation</Link>.</p></>},
-      {title: 'Open the web interface', children: <p>Open <code>http://localhost:80</code>, or the host name of the server running StreamPipes, and complete the setup flow. The default login is <code>admin@streampipes.apache.org</code> with password <code>admin</code>.</p>},
+      {title: 'Start the installer', children: <><p>Extract the archive, open <code>installer/compose/</code> and run <code>sh start</code> on Linux or macOS, or <code>.\start.cmd</code> on Windows. The launcher needs Docker with Compose v2. On the first start it generates the credentials, writes them to <code>.env</code> in that folder and brings up the default setup.</p><p>For Kubernetes, distributed OT/IT setups or another broker, continue with the <Link to="/docs/configure-operate-deployment/">deployment documentation</Link>.</p></>},
+      {title: 'Open the web interface', children: <p>Open <code>http://localhost</code>, or the host name of the server running StreamPipes. Sign in as <code>admin@streampipes.apache.org</code> with the value of <code>SP_INITIAL_ADMIN_PASSWORD</code> from the <code>.env</code> file. Keep that file with your backups; you need it for restarts and upgrades.</p>},
       ...(showMoreInfo ? [{title: 'Build your first workflow', children: <p>The <Link to="/docs/quick-start-guide/">quickstart</Link> takes you from a first data source to a dataset, a chart and a dashboard in a few minutes.</p>}] : []),
     ]} />
   </section>;
