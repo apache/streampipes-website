@@ -1,6 +1,7 @@
 import {releaseComposeCommand} from '../download/composeCommands';
-import {RELEASE} from '../download/release';
+import {ANNOUNCEMENT, RELEASE} from '../download/release';
 import React, {useEffect, useState} from 'react';
+import Link from '@docusaurus/Link';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import sidebars from '../../../sidebars.json';
 import {Accent, Actions, Bento, Button, Card, CodePanel, Container, DeploymentDiagram, Eyebrow, FeatureList, FlowDiagram, Headline, Lead, LogoWall, ScreenshotFrame, Section, SectionHead, Stat, Stats, Steps, TabPanel, Tabs} from '../ui';
@@ -109,6 +110,15 @@ function ModuleShowcase() {
     </TabPanel>
     <div className={styles.preload} aria-hidden="true">{modules.slice(1).map(m => <img key={m.src} src={m.src} alt="" loading="lazy" decoding="async" />)}</div>
   </div>;
+}
+
+function Announcement() {
+  if (!ANNOUNCEMENT) return null;
+  return <Link className={styles.announcement} to={ANNOUNCEMENT.to}>
+    <span className={styles.announcementLabel}>{ANNOUNCEMENT.label}</span>
+    <span>{ANNOUNCEMENT.text}</span>
+    <span className={styles.announcementLink}>{ANNOUNCEMENT.link} <span aria-hidden="true">→</span></span>
+  </Link>;
 }
 
 function Hero({stars}: {stars: number | null}) {
@@ -295,6 +305,7 @@ export default function Homepage() {
   const stars = useGithubStars();
   return <div className={`${styles.home} sp-home`}>
     <main>
+      <Announcement />
       <Hero stars={stars} />
       <Connectors />
       <Platform stars={stars} />
