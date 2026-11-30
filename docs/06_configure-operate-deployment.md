@@ -31,16 +31,16 @@ Choose the deployment model based on where StreamPipes runs and how much operati
 
 The repository contains several ready-to-run Compose presets in the StreamPipes source tree:
 
-- [docker-compose.yml](https://github.com/apache/streampipes/blob/release/0.99.0/installer/compose/docker-compose.yml)
-- [docker-compose.kafka.yml](https://github.com/apache/streampipes/blob/release/0.99.0/installer/compose/docker-compose.kafka.yml)
-- [docker-compose.minimal.yml](https://github.com/apache/streampipes/blob/release/0.99.0/installer/compose/docker-compose.minimal.yml)
-- [docker-compose.nats-auth.yml](https://github.com/apache/streampipes/blob/release/0.99.0/installer/compose/docker-compose.nats-auth.yml)
-- [docker-compose.minimal.nats-auth.yml](https://github.com/apache/streampipes/blob/release/0.99.0/installer/compose/docker-compose.minimal.nats-auth.yml)
-- [Compose README](https://github.com/apache/streampipes/blob/release/0.99.0/installer/compose/README.md)
+- [docker-compose.yml](https://github.com/apache/streampipes/blob/dev/installer/compose/docker-compose.yml)
+- [docker-compose.kafka.yml](https://github.com/apache/streampipes/blob/dev/installer/compose/docker-compose.kafka.yml)
+- [docker-compose.minimal.yml](https://github.com/apache/streampipes/blob/dev/installer/compose/docker-compose.minimal.yml)
+- [docker-compose.nats-auth.yml](https://github.com/apache/streampipes/blob/dev/installer/compose/docker-compose.nats-auth.yml)
+- [docker-compose.minimal.nats-auth.yml](https://github.com/apache/streampipes/blob/dev/installer/compose/docker-compose.minimal.nats-auth.yml)
+- [Compose README](https://github.com/apache/streampipes/blob/dev/installer/compose/README.md)
 
 ### Default Compose setup
 
-The default preset is [`docker-compose.yml`](https://github.com/apache/streampipes/blob/release/0.99.0/installer/compose/docker-compose.yml). It installs:
+The default preset is [`docker-compose.yml`](https://github.com/apache/streampipes/blob/dev/installer/compose/docker-compose.yml). It installs:
 
 - `backend`
 - `ui`
@@ -51,10 +51,9 @@ The default preset is [`docker-compose.yml`](https://github.com/apache/streampip
 
 This is the recommended starting point for new installations. It uses `NATS` as the internal event broker and the standard IIoT-focused extension package.
 
-For the default preset, the [download page](/download/) has curl commands for Linux,
-macOS and Windows, for the latest release and for the nightly build. Each downloads the
-required files into a new directory (`streampipes-0.99.0` for the release, `streampipes-dev`
-for the nightly build) and starts the launcher. For subsequent starts, open that directory and run `sh start` on
+For the default nightly preset, the [download page](/download/) has curl commands for
+Linux, macOS and Windows. Each downloads the required files into `streampipes-dev` and
+starts the launcher. The same page has the commands for the latest release. For subsequent starts, open that directory and run `sh start` on
 Linux or macOS, or `.\start.cmd` in Windows Command Prompt. The launcher generates credentials for a fresh installation
 using Docker Compose v2 and a temporary Python container. You do not need Python on the host.
 Sign in at [localhost](http://localhost) with `admin@streampipes.apache.org` and
@@ -84,7 +83,7 @@ docker compose down -v
 
 ### Kafka-based Compose setup
 
-If your environment already standardizes on Kafka, use [`docker-compose.kafka.yml`](https://github.com/apache/streampipes/blob/release/0.99.0/installer/compose/docker-compose.kafka.yml). This variant replaces NATS with Kafka and configures StreamPipes accordingly.
+If your environment already standardizes on Kafka, use [`docker-compose.kafka.yml`](https://github.com/apache/streampipes/blob/dev/installer/compose/docker-compose.kafka.yml). This variant replaces NATS with Kafka and configures StreamPipes accordingly.
 
 Start it with:
 
@@ -94,7 +93,7 @@ docker compose -f docker-compose.kafka.yml up -d
 
 ### Minimal Compose setup
 
-[`docker-compose.minimal.yml`](https://github.com/apache/streampipes/blob/release/0.99.0/installer/compose/docker-compose.minimal.yml) is the leanest preset. It uses the minimal IIoT extension service and is useful when you want a smaller footprint and do not need the full catalog of adapters and pipeline elements.
+[`docker-compose.minimal.yml`](https://github.com/apache/streampipes/blob/dev/installer/compose/docker-compose.minimal.yml) is the leanest preset. It uses the minimal IIoT extension service and is useful when you want a smaller footprint and do not need the full catalog of adapters and pipeline elements.
 
 Start it with:
 
@@ -276,7 +275,7 @@ Use the following rules of thumb:
 
 The Kubernetes deployment is provided as a Helm chart in the StreamPipes source repository. The central configuration file is:
 
-- [installer/k8s/values.yaml](https://github.com/apache/streampipes/blob/release/0.99.0/installer/k8s/values.yaml)
+- [installer/k8s/values.yaml](https://github.com/apache/streampipes/blob/dev/installer/k8s/values.yaml)
 
 Install the chart from the `installer/k8s` directory:
 
@@ -331,7 +330,7 @@ The following tables summarize the Helm values that are currently exposed in the
 
 | Parameter Name                                | Description                                             | Value                                    |
 |-----------------------------------------------|---------------------------------------------------------|------------------------------------------|
-| streampipes.version                           | StreamPipes version                                     | `"0.99.0"`                               |
+| streampipes.version                           | StreamPipes version                                     | `"1.0.0-SNAPSHOT"`                       |
 | streampipes.registry                          | StreamPipes registry URL                                | `"apachestreampipes"`                    |
 | streampipes.auth.secretName                   | Secret name for storing secrets                         | `"sp-secrets"`                           |
 | streampipes.auth.users.admin.user             | Initial admin user                                      | `"admin@streampipes.apache.org"`         |

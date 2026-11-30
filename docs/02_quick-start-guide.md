@@ -37,7 +37,7 @@ Go to [docs.docker.com](https://docs.docker.com/get-docker/) and follow the inst
 The all-in-one image runs CouchDB, InfluxDB, NATS, the StreamPipes core, the IIoT extensions and the UI in one container. On first start it seeds a fictional company with simulated machines, so you see live data without connecting anything.
 
 ```bash
-docker run --rm -p 80:80 apachestreampipes/all-in-one:latest
+docker run --rm -p 80:80 apachestreampipes/all-in-one:dev
 ```
 
 1. Open [http://localhost](http://localhost). The services take about a minute to boot. The UI shows a progress screen and moves on by itself when the core is ready.
@@ -50,7 +50,7 @@ alt="CNC Machining dashboard of the all-in-one demo with a spindle temperature g
 title="One of the demo dashboards: KPI tiles, the machine state share and trends per machine"
 />
 
-The `latest` tag is the newest release. Version tags such as `0.99.0` pin a specific release, and `dev` follows the nightly build of the development branch.
+The `dev` tag follows the nightly build of the development branch, which is what this documentation describes. For the newest release use `latest`, or a version tag such as `0.99.0` to pin one.
 
 ### What to look at
 
@@ -72,23 +72,24 @@ title="The seven simulated machines, each linked to its plant, area and labels"
 Everything else works like a regular installation. You can add adapters, build pipelines and create charts. Stop the container with `Ctrl+C`. With `--rm` the data is discarded; drop `--rm` to keep the container and start it again later with `docker start`.
 
 :::note Good to know
-Port 80 busy? Map another one with `-p 8080:80` and open `http://localhost:8080`. Want an empty platform without the demo? Add `-e SP_DEMO_SEED=false`. Want a different admin password from the start? Add `-e SP_INITIAL_ADMIN_PASSWORD=change-me`. All options are described in the [installer README](https://github.com/apache/streampipes/tree/release/0.99.0/installer/all-in-one).
+Port 80 busy? Map another one with `-p 8080:80` and open `http://localhost:8080`. Want an empty platform without the demo? Add `-e SP_DEMO_SEED=false`. Want a different admin password from the start? Add `-e SP_INITIAL_ADMIN_PASSWORD=change-me`. All options are described in the [installer README](https://github.com/apache/streampipes/tree/dev/installer/all-in-one).
 :::
 
 The all-in-one image keeps its data inside the container and runs everything on one host. For anything you want to keep, use the Compose installation below.
 
 ## Option 2: Install with Docker Compose
 
-The commands below download the installer for release 0.99.0 into a new `streampipes-0.99.0`
-directory and start the default setup with NATS as the message broker. It needs curl and
-Docker with Compose v2.
+The commands below download the nightly installer into a new `streampipes-dev` directory
+and start the default setup with NATS as the message broker. It needs curl and Docker with
+Compose v2. The nightly build follows the development branch, so things can change between
+builds.
 
 <Tabs groupId="os">
 <TabItem value="unix" label="Linux / macOS" default>
 
 ```bash
-mkdir streampipes-0.99.0 && cd streampipes-0.99.0
-curl -fsSL --fail-early --remote-name-all "https://raw.githubusercontent.com/apache/streampipes/release/0.99.0/installer/compose/{docker-compose.yml,.env.example,configure,start}"
+mkdir streampipes-dev && cd streampipes-dev
+curl -fsSL --fail-early --remote-name-all "https://raw.githubusercontent.com/apache/streampipes/dev/installer/compose/{docker-compose.yml,.env.example,configure,start}"
 sh start
 ```
 
@@ -96,8 +97,8 @@ sh start
 <TabItem value="windows" label="Windows Command Prompt">
 
 ```batch
-mkdir streampipes-0.99.0 && cd streampipes-0.99.0
-curl.exe -fsSL --fail-early --remote-name-all "https://raw.githubusercontent.com/apache/streampipes/release/0.99.0/installer/compose/{docker-compose.yml,.env.example,configure,start.cmd}"
+mkdir streampipes-dev && cd streampipes-dev
+curl.exe -fsSL --fail-early --remote-name-all "https://raw.githubusercontent.com/apache/streampipes/dev/installer/compose/{docker-compose.yml,.env.example,configure,start.cmd}"
 .\start.cmd
 ```
 
@@ -118,8 +119,8 @@ title="Login Screen"
 
 Keep `.env` with the deployment backups. You can edit it directly and run
 `docker compose up -d` when the required values are set. When restarting or upgrading,
-reuse the original credentials and Compose project name. The [download page](/download/)
-has the official source release and the same command for the nightly build.
+reuse the original credentials and Compose project name. For the stable release, use the
+commands on the [download page](/download/) and the [0.99.0 quick start](/docs/quick-start-guide/).
 
 :::danger If StreamPipes does not come up
 The most common reason is an underpowered Docker setup. Check that Docker has at least 4 GB of memory, that all containers are running (`docker compose ps`) and read the logs of the `backend` container (`docker compose logs backend`). If the first start failed halfway, stop the stack with `docker compose down`, remove the volumes if you do not need the data, and start again.

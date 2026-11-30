@@ -55,9 +55,11 @@ module.exports = {
           "showLastUpdateTime": true,
           "path": "../docs",
           "sidebarPath": "./sidebars.json",
-          lastVersion: 'current',
+          // /docs/ serves the latest release; the unreleased docs in ../docs are at /docs/next/.
+          lastVersion: '0.99.0',
           versions: {
-            current: { label: '0.99.0 (latest release)' },
+            current: { label: 'Next (unreleased)', noIndex: true },
+            '0.99.0': { label: '0.99.0 (latest release)' },
             '0.98.0': { label: '0.98.0' },
             '0.97.0': { noIndex: true },
             '0.95.1': { noIndex: true }
@@ -65,7 +67,7 @@ module.exports = {
         },
         "sitemap": {
           changefreq: 'weekly',
-          ignorePatterns: ['/docs/0.97.0/**', '/docs/0.95.1/**']
+          ignorePatterns: ['/docs/next/**', '/docs/0.97.0/**', '/docs/0.95.1/**']
         },
         "blog": {
           "path": "blog",
