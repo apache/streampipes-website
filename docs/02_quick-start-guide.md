@@ -8,6 +8,8 @@ sidebar_label: "Quick Start Guide"
 import StepFlow from '@site/src/components/docs/StepFlow.tsx';
 import UseCaseExample from '@site/src/components/docs/UseCaseExample.tsx';
 import ScreenshotFigure from '@site/src/components/docs/ScreenshotFigure';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 There are two ways to get started, and both end in the same place: a running StreamPipes with live data on a dashboard.
 
@@ -48,7 +50,7 @@ alt="CNC Machining dashboard of the all-in-one demo with a spindle temperature g
 title="One of the demo dashboards: KPI tiles, the machine state share and trends per machine"
 />
 
-The `dev` tag follows the latest build of the development branch. From the next release on, `latest` and version tags such as `0.99.0` are published as well.
+The `dev` tag follows the nightly build of the development branch, which is what this documentation describes. For the newest release use `latest`, or a version tag such as `0.99.0` to pin one.
 
 ### What to look at
 
@@ -77,16 +79,37 @@ The all-in-one image keeps its data inside the container and runs everything on 
 
 ## Option 2: Install with Docker Compose
 
-One command creates a folder, downloads the Compose file and its environment file for the latest release, and starts the default setup with NATS as the message broker:
+The commands below download the nightly installer into a new `streampipes-dev` directory
+and start the default setup with NATS as the message broker. It needs curl and Docker with
+Compose v2. The nightly build follows the development branch, so things can change between
+builds.
+
+<Tabs groupId="os">
+<TabItem value="unix" label="Linux / macOS" default>
 
 ```bash
-mkdir -p streampipes-0.98.0 && cd streampipes-0.98.0
-curl -fsSLO https://raw.githubusercontent.com/apache/streampipes/0.98.0/installer/compose/docker-compose.yml
-curl -fsSLO https://raw.githubusercontent.com/apache/streampipes/0.98.0/installer/compose/.env
-docker compose up -d
+mkdir streampipes-dev && cd streampipes-dev
+curl -fsSL --fail-early --remote-name-all "https://raw.githubusercontent.com/apache/streampipes/dev/installer/compose/{docker-compose.yml,.env.example,configure,start}"
+sh start
 ```
 
-Then open [http://localhost](http://localhost) and sign in with `admin@streampipes.apache.org` and the password `admin`. The first start pulls the images and takes a few minutes; the login screen appears when the core is ready.
+</TabItem>
+<TabItem value="windows" label="Windows Command Prompt">
+
+```batch
+mkdir streampipes-dev && cd streampipes-dev
+curl.exe -fsSL --fail-early --remote-name-all "https://raw.githubusercontent.com/apache/streampipes/dev/installer/compose/{docker-compose.yml,.env.example,configure,start.cmd}"
+.\start.cmd
+```
+
+</TabItem>
+</Tabs>
+
+The first start pulls the images, which takes a few minutes, and generates an `.env` file
+with the credentials in the installer directory. Open [http://localhost](http://localhost)
+and sign in as `admin@streampipes.apache.org` with the `SP_INITIAL_ADMIN_PASSWORD` from
+that file. To start StreamPipes again later, open the directory and run `sh start` on
+Linux or macOS, or `.\start.cmd` in Windows Command Prompt.
 
 <ScreenshotFigure
 src="/img/2026/login.png"
@@ -94,7 +117,10 @@ alt="Login screen"
 title="Login Screen"
 />
 
-Before you use the instance for real, open the `.env` file and change the secrets and the admin credentials. The [download page](/download/) has the official source release and a variant of the command for the nightly build, and the [deployment options](06_configure-operate-deployment.md) cover Kubernetes, Kafka instead of NATS and extension services next to the machines.
+Keep `.env` with the deployment backups. You can edit it directly and run
+`docker compose up -d` when the required values are set. When restarting or upgrading,
+reuse the original credentials and Compose project name. For the stable release, use the
+commands on the [download page](/download/) and the [0.99.0 quick start](/docs/quick-start-guide/).
 
 :::danger If StreamPipes does not come up
 The most common reason is an underpowered Docker setup. Check that Docker has at least 4 GB of memory, that all containers are running (`docker compose ps`) and read the logs of the `backend` container (`docker compose logs backend`). If the first start failed halfway, stop the stack with `docker compose down`, remove the volumes if you do not need the data, and start again.

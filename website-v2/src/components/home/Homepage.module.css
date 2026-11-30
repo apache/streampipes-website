@@ -3,6 +3,12 @@
 .home { font-family: var(--sp-font); background: var(--sp-surface); -webkit-font-smoothing: antialiased; }
 
 /* Hero */
+/* Release announcement strip above the hero */
+.announcement { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 14px; padding: 12px 20px; background: var(--sp-navy); color: #fff; font-family: var(--sp-font); font-size: 15px; line-height: 1.4; text-align: center; text-decoration: none; }
+.announcement:hover { background: var(--sp-navy-900); color: #fff; text-decoration: none; }
+.announcementLabel { color: var(--sp-green); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.announcementLink { font-weight: 500; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+
 .hero { padding: 88px 0 80px !important; }
 .heroCopy { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 980px; }
 .heroActions { justify-content: center; margin-top: 4px; }
