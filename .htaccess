@@ -19,10 +19,11 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Docs versions that are no longer built: send old deep links to the current
-# docs with a permanent redirect. Renamed page ids are then handled by the
+# Docs versions that are no longer built, and the prefix of the latest release
+# (served unversioned at /docs/): send deep links to the default docs with a
+# permanent redirect. /docs/next/ is the unreleased version and is not redirected. Renamed page ids are then handled by the
 # client-side redirects generated from website-v2/src/redirects.js.
-RewriteRule ^docs/(next|0\.95\.0|0\.93\.0|0\.92\.0|0\.91\.0|0\.90\.0|0\.70\.0|0\.69\.0|0\.68\.0)/(.*)$ /docs/$2 [R=301,L]
+RewriteRule ^docs/(0\.99\.0|0\.95\.0|0\.93\.0|0\.92\.0|0\.91\.0|0\.90\.0|0\.70\.0|0\.69\.0|0\.68\.0)/(.*)$ /docs/$2 [R=301,L]
 
 # Python docs versions that were removed: send deep links to the latest docs.
 RewriteRule ^docs/docs/python/(0\.91\.0|0\.92\.0|0\.93\.0|0\.95\.0)/(.*)$ /docs/docs/python/latest/$2 [R=301,L]
@@ -40,8 +41,9 @@ RewriteRule ^docs/docs/extend-sdk-functions\.html$ /docs/extend-sdk-functions/ [
 # Apache directory listing, and disable listings everywhere else.
 Options -Indexes
 RewriteRule ^docs/?$ /docs/user-guide-introduction/ [R=301,L]
-RewriteRule ^docs/(0\.98\.0|0\.97\.0|0\.95\.1)/?$ /docs/$1/user-guide-introduction/ [R=301,L]
+RewriteRule ^docs/(next|0\.98\.0|0\.97\.0|0\.95\.1)/?$ /docs/$1/user-guide-introduction/ [R=301,L]
 RewriteRule ^docs/pe/?$ /docs/configure-operate-extensions/ [R=301,L]
+RewriteRule ^docs/next/pe/?$ /docs/next/configure-operate-extensions/ [R=301,L]
 RewriteRule ^docs/(0\.98\.0|0\.97\.0|0\.95\.1)/pe/?$ /docs/$1/use-install-pipeline-elements/ [R=301,L]
 RewriteRule ^docs/docs/?$ /docs/docs/python/ [R=301,L]
 RewriteRule ^community/?$ /community/get-involved/ [R=301,L]
