@@ -44,7 +44,7 @@ module.exports = [
   {
     name: 'Baiqi Lu',
     github: 'ittuann',
-    pmc: false,
+    pmc: true,
     aliases: ['lu baiqi']
   },
   {
