@@ -65,8 +65,8 @@ module.exports = [
   {
     "name": "Baiqi Lu",
     "github": "ittuann",
-    "pmc": false,
-    "contributions": 35,
+    "pmc": true,
+    "contributions": 37,
     "imageSrc": "/img/team/github/ittuann.png"
   },
   {
