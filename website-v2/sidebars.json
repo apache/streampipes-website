@@ -47,6 +47,16 @@
           "id": "use-programmatic-access"
         },
         {
+          "type": "category",
+          "label": "🐹 Go Client",
+          "items": [
+            "go-client",
+            "go-client-quickstart",
+            "go-client-management",
+            "go-client-reference"
+          ]
+        },
+        {
           "type": "doc",
           "id": "use-shortcuts"
         }

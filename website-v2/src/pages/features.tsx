@@ -82,10 +82,10 @@ export default function Features() {
     </Section>)}
     <Section tone="tint" bordered>
       <Container>
-        <SectionHead eyebrow="Beyond the UI" title={<>Also<br />from code.</>} lead="Everything on this page can be reached without the UI: Python and Java clients, the REST API, Functions, and an SDK for adapters, processors and sinks of your own." />
+        <SectionHead eyebrow="Beyond the UI" title={<>Also<br />from code.</>} lead="Everything on this page can be reached without the UI: Python, Java and Go clients, the REST API, Functions, and an SDK for adapters, processors and sinks of your own." />
         <Bento>
           <Card span={2} to="/integrations/" title="Integrations" link="Browse the catalog">All adapters, processors and sinks that ship with the platform.</Card>
-          <Card span={2} to="/#developers" title="Developer tools" link="Clients, Functions, SDK">Python and Java clients, Functions and the extension SDK.</Card>
+          <Card span={2} to="/#developers" title="Developer tools" link="Clients, Functions, SDK">Python, Java and Go clients, Functions and the extension SDK.</Card>
           <Card span={2} to="/enterprise/" title="Enterprise readiness" link="Identity, audit, security">Single sign-on, roles, audit log, retention and secured connections.</Card>
         </Bento>
       </Container>
