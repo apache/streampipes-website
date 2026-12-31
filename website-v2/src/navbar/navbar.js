@@ -22,6 +22,7 @@ module.exports = [
       { label: "Overview", to: "/#developers", activeBaseRegex: "^$" },
       { label: "Python client", href: "https://streampipes.apache.org/docs/docs/python/dev/" },
       { label: "Java client and APIs", to: "/docs/use-programmatic-access/" },
+      { label: "Go client", to: "/docs/go-client/" },
       { label: "Functions", to: "/docs/extend-sdk-functions/" },
       { label: "Extension SDK", to: "/docs/extend-setup/" },
       { label: "Extend the UI", to: "/docs/extend-customize-ui/" }

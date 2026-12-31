@@ -30,6 +30,7 @@ const groups = [
       ['Download', '/download/'],
       ['Python client', pythonDocs],
       ['Java client & APIs', '/docs/use-programmatic-access/'],
+      ['Go client', '/docs/go-client/'],
       ['Extension SDK', '/docs/extend-setup/'],
       ['Blog', '/blog/'],
       ['Blog RSS feed', 'pathname:///blog/rss.xml'],

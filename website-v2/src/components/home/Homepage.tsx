@@ -82,6 +82,9 @@ const developerTools = [
   {label: 'Java client & APIs', title: 'Automate it from your own services.', text: 'List resources, subscribe to streams, and start or stop pipelines through the Java client or the REST API.', language: 'java', file: 'PipelineAutomation.java',
     code: 'var client = StreamPipesClient.create(\n    "localhost", 80,\n    StreamPipesCredentials.withApiKey(user, apiKey));\n\nclient.pipelines().all()\n    .forEach(p -> client.pipelines().start(p));',
     links: [{label: 'Java client & APIs', to: docs('use-programmatic-access')}]},
+  {label: 'Go client', title: 'Read a dataset from Go.', text: 'Connect to a local StreamPipes instance and print the events in a dataset.', language: 'go', file: 'main.go',
+    code: '// With an authenticated StreamPipes client\ndatasetName := "machine-log"\ndataSeries, err := streamPipesClient.Datasets().\n    GetSingleDataSeries(datasetName)\nif err != nil {\n    log.Fatal(err)\n}\ndataSeries.Print()',
+    links: [{label: 'Get started with Go', to: docs('go-client')}]},
   {label: 'Functions', title: 'Logic that does not fit a pipeline element.', text: 'A Function subscribes to a stream and handles each event in code. No need to build a reusable element for the editor when you need the logic only once.', language: 'java', file: 'StreamPipesFunction.java',
     code: '@Override\npublic List<String> requiredStreamIds() {\n  return List.of("your-stream-id");\n}\n\n@Override\npublic void onEvent(Event event, String streamId) {\n  // Apply your application-specific logic here.\n}',
     links: [{label: 'Build a Function', to: docs('extend-sdk-functions')}]},
@@ -204,7 +207,7 @@ function HowItWorks() {
 
 function Architecture() {
   const layers = [
-    {title: 'Interfaces', text: 'The web UI for daily work, plus Java and Python clients and a REST API for anything you want to automate.'},
+    {title: 'Interfaces', text: 'The web UI for daily work, plus Java, Python and Go clients and a REST API for anything you want to automate.'},
     {title: 'Core', text: 'Keeps track of adapters, pipelines, datasets, assets and users, watches what is running, and serves the UI.'},
     {title: 'Messaging layer', text: 'NATS or Kafka moves events between adapters, pipelines and sinks. Nothing talks point to point, so each part can run where it makes sense.'},
     {title: 'Extension services', text: 'Adapters, processors, sinks and Functions are packaged as separate services. Write your own with the SDK and install them while the platform is running.'},
@@ -261,7 +264,7 @@ function Developers() {
   const tool = developerTools[selected];
   return <Section id="developers" tone="light" bordered>
     <Container>
-      <SectionHead eyebrow="Developers" title={<>Use it from<br />code, too.</>} lead="The visual tools are the start. Python and Java clients, Functions for event-driven code and an SDK for your own extensions cover the rest." />
+      <SectionHead eyebrow="Developers" title={<>Use it from<br />code, too.</>} lead="Automate tasks with the Python, Java and Go clients. Use Functions to process events and the SDK to build extensions." />
       <Tabs id="developer" label="Developer tools" items={developerTools.map(t => t.label)} selected={selected} onSelect={setSelected} />
       <TabPanel id="developer" selected={selected} className={styles.developerPanel}>
         <div className={styles.developerCopy}>
@@ -269,7 +272,7 @@ function Developers() {
           <p>{tool.text}</p>
           <Actions>{tool.links.map(link => <Button key={link.to} to={link.to} variant="ghost">{link.label}</Button>)}</Actions>
         </div>
-        <CodePanel title={tool.file} language={tool.language} code={tool.code} meta={tool.language === 'python' ? 'Python' : 'Java'} />
+        <CodePanel title={tool.file} language={tool.language} code={tool.code} meta={{python: 'Python', java: 'Java', go: 'Go'}[tool.language]} />
       </TabPanel>
     </Container>
   </Section>;

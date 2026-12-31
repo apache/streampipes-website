@@ -143,7 +143,7 @@ module.exports = {
       disableSwitch: true
     },
     prism: {
-      additionalLanguages: ['java']
+      additionalLanguages: ['java', 'go']
     },
     matomo: {
       matomoUrl: '//analytics.apache.org/',

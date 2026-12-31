@@ -9,7 +9,7 @@ import UseCaseExample from '@site/src/components/docs/UseCaseExample.tsx';
 
 Programmatic access is the right choice when StreamPipes should be controlled or queried from an external application instead of only from the web interface. Typical examples include lifecycle automation for pipelines, inventory or metadata queries, and live consumption of data streams from another service.
 
-This page focuses on the Java client. If you are looking for Python support, use the dedicated Python documentation instead.
+This page covers the Java client. You can also use the [Python client](#python-client) or the [Go client](04_go-client.md).
 
 ## When programmatic access makes sense
 

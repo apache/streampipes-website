@@ -9,7 +9,7 @@ const components = [
   {title: 'Messaging layer', text: 'A broker carries every event between adapters, processors and sinks, so no two services talk to each other directly. NATS is the default because it is small and copes well with being deployed near machines. Kafka, MQTT and Pulsar work too if that is what you already run.'},
   {title: 'Extension services', text: 'Services that bring adapters, processors, sinks and Functions. Several can register with one core, each with its own set, and each is deployed and updated on its own, ideally close to the systems it talks to.'},
   {title: 'Storage', text: 'A time-series database for datasets, and Apache CouchDB for configuration, metadata and user data. Both come with the standard installation. Retention rules keep the time-series database from growing without limit.'},
-  {title: 'Clients and APIs', text: 'Java and Python clients, the REST API and Functions let other applications read resources, subscribe to live streams and control pipelines without the UI.'},
+  {title: 'Clients and APIs', text: 'Java, Python and Go clients, the REST API and Functions let other applications read resources, subscribe to live streams and control pipelines without the UI.'},
 ];
 
 export default function Architecture() {
